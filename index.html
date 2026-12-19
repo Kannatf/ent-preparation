@@ -3367,7 +3367,7 @@ function clearHistory() {
 }
 
 function startMistakesPractice() {
-  const base = lastTakenQuestions.length ? lastTakenQuestions ; questions;
+  const base = lastTakenQuestions.length ? lastTakenQuestions : questions;
   if (!lastReviewData.length || !base.length) return;
   const wrong = lastReviewData.filter(r => !r.isCorrect).map(r => r.num - 1);
   if (!wrong.length) return;
@@ -3377,7 +3377,7 @@ function startMistakesPractice() {
   currentQ = 0;
   questions = pool;
   userAnswers = questions.map(q => q.multi ? [] : null);
-  flagged = questions.map(()) => false);
+  flagged = questions.map(() => false);
   finishConfirmed = false;
   document.getElementById('variant-label').innerText = extraUi[currentLang]['btn-mistakes-practice'];
   document.getElementById('test-area').style.display = 'block';
